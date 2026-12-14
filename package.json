@@ -6,11 +6,14 @@
   "pnpm": {
     "overrides": {
       "@sdkwork/sdk-common": "workspace:*",
-      "esbuild": "0.28.1"
+      "esbuild": "0.28.1",
+      "react": "19.3.1",
+      "react-dom": "19.3.1"
     }
   },
   "scripts": {
-    "stop": "node ../sdkwork-specs/tools/stop-sdkwork-workspace-processes.mjs --workspace .",    "build": "pnpm -r --filter @sdkwork/core-pc-react build",
+    "stop": "node ../sdkwork-specs/tools/stop-sdkwork-workspace-processes.mjs --workspace .",
+    "build": "pnpm -r --filter @sdkwork/core-pc-react build",
     "test": "pnpm -r --filter @sdkwork/core-pc-react test",
     "typecheck": "pnpm -r --filter @sdkwork/core-pc-react typecheck"
   },
