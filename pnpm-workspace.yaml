@@ -135,5 +135,10 @@ catalog:
   "@xterm/addon-webgl": ^0.19.0
   "@sdkwork/sdk-common": ^1.0.3
 overrides:
+  "@sdkwork/sdk-common": workspace:*
+  esbuild: 0.28.1
   react: 19.3.1
   react-dom: 19.3.1
+linkWorkspacePackages: true
+preferWorkspacePackages: true
+saveWorkspaceProtocol: true

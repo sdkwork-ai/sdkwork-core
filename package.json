@@ -2,15 +2,7 @@
   "license": "AGPL-3.0-or-later",
   "name": "sdkwork-core-workspace",
   "private": true,
-  "packageManager": "pnpm@10.33.0",
-  "pnpm": {
-    "overrides": {
-      "@sdkwork/sdk-common": "workspace:*",
-      "esbuild": "0.28.1",
-      "react": "19.3.1",
-      "react-dom": "19.3.1"
-    }
-  },
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "stop": "node ../sdkwork-specs/tools/stop-sdkwork-workspace-processes.mjs --workspace .",
     "build": "pnpm -r --filter @sdkwork/core-pc-react build",
