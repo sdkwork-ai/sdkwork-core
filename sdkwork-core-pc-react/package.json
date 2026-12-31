@@ -1,6 +1,6 @@
 {
   "name": "@sdkwork/core-pc-react",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Unified SDKWork core runtime for Tauri React desktop apps",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -64,7 +64,10 @@
   "scripts": {
     "check:boundary": "node ./scripts/check-package-boundary.mjs",
     "build:deps": "pnpm --filter @sdkwork/sdk-common build",
-    "build": "pnpm run build:deps && vite build",
+    "clean:src-emit": "node ./scripts/clean-src-emit.mjs",
+    "prebuild": "node ./scripts/clean-src-emit.mjs",
+    "build": "pnpm run build:deps && vite build && node ./scripts/normalize-dts-specifiers.mjs",
+    "pretest": "node ./scripts/clean-src-emit.mjs",
     "test": "vitest run",
     "typecheck": "pnpm run build:deps && tsc --noEmit"
   },

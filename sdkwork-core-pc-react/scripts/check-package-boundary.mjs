@@ -178,12 +178,22 @@ assert.deepEqual(
 const runtimeSdkDependencies = [
   "@sdkwork/sdk-common",
 ];
+// PACKAGE_PUBLISH_SPEC.md §4.3 / PNPM_WORKSPACE_DEPENDENCY_SPEC.md §1: sibling
+// packages are declared as workspace:* locally and pnpm pack rewrites them to a
+// concrete semver range in the published tarball. Only non-portable specifiers
+// (file:, link:, portal:, relative paths, git/URL specifiers) are forbidden.
+const legacyRuntimeSpecifierPatterns = [/^file:/u, /^link:/u, /^portal:/u, /^\.{1,2}\//u, /^https?:/u, /^git\+/u];
+const allowedRuntimeSpecifierPatterns = [/^workspace:(\*|\^|~)?$/u, /^[\^~]?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/u];
 const workspaceRuntimeDependencyOffenders = runtimeSdkDependencies
-  .filter((dependencyName) => {
-    const specifier = packageJson.dependencies?.[dependencyName] ?? "";
-    return specifier.startsWith("workspace:") || specifier.startsWith("file:");
-  })
-  .map((dependencyName) => `${dependencyName}: ${packageJson.dependencies?.[dependencyName]}`);
+  .map((dependencyName) => ({
+    dependencyName,
+    specifier: packageJson.dependencies?.[dependencyName] ?? "",
+  }))
+  .filter(({ specifier }) =>
+    legacyRuntimeSpecifierPatterns.some((pattern) => pattern.test(specifier))
+    || !allowedRuntimeSpecifierPatterns.some((pattern) => pattern.test(specifier)),
+  )
+  .map(({ dependencyName, specifier }) => `${dependencyName}: ${specifier || "(missing)"}`);
 
 assert.deepEqual(
   workspaceRuntimeDependencyOffenders,
