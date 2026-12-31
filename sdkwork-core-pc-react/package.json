@@ -1,6 +1,6 @@
 {
   "name": "@sdkwork/core-pc-react",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Unified SDKWork core runtime for Tauri React desktop apps",
   "type": "module",
   "main": "./src/index.ts",
